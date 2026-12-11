@@ -1,0 +1,35 @@
+name: 'Luroa Video Extender FFmpeg Prep'
+description: 'Extract last-frame continuity stills, stitch multi-shot clips with synchronized audio, and generate MiniMax H3 extension prompts.'
+author: 'Luroa Studio'
+branding:
+  icon: 'film'
+  color: 'blue'
+inputs:
+  mode:
+    description: 'Operation mode: tail-frame | stitch | audio-mp3 | gif-loop | prompt'
+    required: true
+    default: 'tail-frame'
+  input:
+    description: 'Input video path (or comma-separated paths for stitch mode)'
+    required: false
+    default: 'clip-1.mp4'
+  output:
+    description: 'Output file path'
+    required: false
+    default: 'last-frame.jpg'
+  aspect-ratio:
+    description: 'Studio aspect ratio (16:9, 9:16, 1:1, 4:3, 3:4, 21:9, 3:2, 2:3)'
+    required: false
+    default: '16:9'
+  duration:
+    description: 'Target extension clip duration in seconds (4 to 15)'
+    required: false
+    default: '8'
+outputs:
+  command:
+    description: 'Generated zero-upload FFmpeg command'
+  prompt-json:
+    description: 'Structured 3-layer native-audio extension prompt JSON'
+runs:
+  using: 'node20'
+  main: 'src/index.mjs'

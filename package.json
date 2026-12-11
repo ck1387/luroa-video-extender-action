@@ -1,0 +1,19 @@
+{
+  "name": "luroa-video-extender-action",
+  "version": "1.0.0",
+  "description": "Zero-dependency GitHub Action and FFmpeg CLI for multi-shot AI video continuation, tail-frame continuity extraction, and native-audio prompt structuring.",
+  "type": "module",
+  "main": "src/index.mjs",
+  "bin": {
+    "luroa-extend": "src/index.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "license": "MIT",
+  "homepage": "https://luroa.ai/ai-video-extender",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ck1387/luroa-video-extender-action.git"
+  }
+}
